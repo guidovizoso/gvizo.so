@@ -23,7 +23,7 @@ export function Timeline() {
                 </a>
               </h3>
               <ul className="mt-0 list-outside list-disc">
-                {items.map((item) => (
+                {!!items?.length && items.map((item) => (
                   <li
                     className="text-pretty text-muted-foreground text-sm leading-relaxed"
                     key={item}
@@ -32,9 +32,9 @@ export function Timeline() {
                   </li>
                 ))}
               </ul>
-              <p className="text-muted-foreground/70 text-sm leading-relaxed text-pretty">
+              {!!stack && <p className="text-muted-foreground/70 text-sm leading-relaxed text-pretty">
                 Tech stack: {stack}
-              </p>
+              </p>}
             </div>
           </div>
         </div>

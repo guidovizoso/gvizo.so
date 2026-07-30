@@ -1,6 +1,12 @@
 export const experience = [
   {
-    date: "2025 — Today",
+    date: "2026 — Today",
+    title: "Forward Deployed Engineer",
+    at: "CopilotKit",
+    atUrl: "https://copilotkit.ai"
+  },
+  {
+    date: "2025 — 2026",
     title: "Founding Product Engineer",
     at: "Sandbar",
     atUrl: "https://sandbar.ai",
