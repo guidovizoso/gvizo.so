@@ -22,15 +22,14 @@ function HomeComponent() {
             <div className="mt-16">
               <p className="text-pretty text-muted-foreground">
                 I&apos;m a product engineer with ~10 years of experience.
-                Currently making the world a safer place by preventing money
-                laundering at{" "}
+                Currently helping companies build better with AI at{" "}
                 <a
                   className="underline"
-                  href="https://sandbar.ai"
+                  href="https://copilotkit.ai"
                   rel="noopener"
                   target="_blank"
                 >
-                  Sandbar
+                  CopilotKit
                 </a>
                 .
               </p>
