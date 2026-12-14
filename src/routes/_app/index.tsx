@@ -1,13 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { Footer } from "@/components/footer";
 import { Separator } from "@/components/ui/separator";
 import { Timeline } from "@/components/ui/timeline";
+import { formatStars, getOpenBotStars } from "@/lib/github";
 
 export const Route = createFileRoute("/_app/")({
+  loader: async () => ({ stars: await getOpenBotStars() }),
   component: HomeComponent,
 });
 
 function HomeComponent() {
+  const { stars } = useLoaderData({ from: "/_app/" });
   return (
     <div className="relative z-0 w-full bg-background">
       <div className="relative z-10 w-full bg-background">
@@ -33,13 +36,54 @@ function HomeComponent() {
                 </a>
                 .
               </p>
-              <p className="mt-6 text-pretty text-muted-foreground">
-                I like software that feels considered instead of just
-                constructed and will turn every stone to get the user the
-                experience they deserve.
-              </p>
               <Separator className="my-32" />
-              <h2 className="text-xl">Experience</h2>
+              <h2 className="text-xl">Projects</h2>
+              <div className="mt-10 flex items-start gap-4">
+                <a
+                  href="https://open.bot"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span className="flex size-12 items-center justify-center rounded-lg bg-muted">
+                    {/* biome-ignore lint/performance/noImgElement: static asset, not a Next.js app */}
+                    <img
+                      alt="OpenBot logo"
+                      height={40}
+                      src="/openbot.png"
+                      width={40}
+                    />
+                  </span>
+                </a>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3>
+                      <a
+                        className="hover:underline"
+                        href="https://open.bot"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        OpenBot
+                      </a>{" "}
+                      -{" "}
+                      <span className="text-muted-foreground">Co-Creator</span>
+                    </h3>
+                    <a
+                      className="shrink-0 text-muted-foreground text-sm"
+                      href="https://github.com/CopilotKit/OpenBot"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {formatStars(stars)} ★
+                    </a>
+                  </div>
+                  <p className="mt-1 text-pretty text-muted-foreground text-sm">
+                    An open, self-hostable alternative to closed AI bots: any
+                    agent, any model, any tool.
+                  </p>
+                </div>
+              </div>
+              <h2 className="mt-32 text-xl">Experience</h2>
               <div className="mt-10">
                 <Timeline />
               </div>
